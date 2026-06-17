@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business & Management — Deep Dive Explainer</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: sans-serif; background: #fff; color: #111; }
+.container { padding: 1.5rem; max-width: 720px; margin: auto; }
+.hero { text-align: center; padding: 2rem 1.5rem; background: linear-gradient(135deg, #EEEDFE 0%, #E1F5EE 100%); border-radius: 16px; margin-bottom: 1.5rem; border: 0.5px solid #AFA9EC; }
+.hero h1 { font-size: 26px; font-weight: 600; margin-bottom: 8px; color: #26215C; }
+.hero p { font-size: 14px; color: #534AB7; line-height: 1.7; max-width: 500px; margin: 0 auto; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.5rem; }
+.tab-btn { font-size: 13px; padding: 7px 16px; border-radius: 20px; border: 1px solid #ddd; background: #fff; color: #555; cursor: pointer; transition: all 0.15s; font-family: sans-serif; }
+.tab-btn:hover { background: #f5f5f5; color: #111; border-color: #aaa; }
+.tab-btn.active { background: #EEEDFE; border-color: #AFA9EC; color: #3C3489; font-weight: 600; }
+.field-card { background: #fff; border: 1px solid #e8e8e8; border-radius: 16px; padding: 1.5rem; display: none; }
+.field-card.active { display: block; }
+.field-header { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 1.25rem; padding-bottom: 1.25rem; border-bottom: 1px solid #f0f0f0; }
+.field-icon { width: 52px; height: 52px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0; }
+.field-title { font-size: 20px; font-weight: 600; margin-bottom: 4px; }
+.field-tagline { font-size: 13px; color: #666; }
+.section-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #999; margin: 1.25rem 0 8px; display: flex; align-items: center; gap: 6px; }
+.section-label::after { content: ''; flex: 1; height: 1px; background: #f0f0f0; }
+.what-box { background: #fafafa; border-radius: 10px; padding: 1rem 1.1rem; font-size: 14px; line-height: 1.8; color: #222; border: 1px solid #f0f0f0; }
+.analogy-box { border-left: 3px solid #AFA9EC; padding: 10px 14px; background: #EEEDFE; border-radius: 0 10px 10px 0; font-size: 13.5px; color: #3C3489; line-height: 1.65; margin-top: .75rem; }
+.funfact-box { border-left: 3px solid #5DCAA5; padding: 10px 14px; background: #E1F5EE; border-radius: 0 10px 10px 0; font-size: 13.5px; color: #085041; line-height: 1.65; margin-top: .75rem; }
+.steps { display: flex; flex-direction: column; gap: 8px; margin-top: .5rem; }
+.step { display: flex; gap: 12px; align-items: flex-start; padding: 11px 13px; background: #fafafa; border-radius: 10px; border: 1px solid #f0f0f0; }
+.step-num { width: 24px; height: 24px; border-radius: 50%; background: #EEEDFE; color: #3C3489; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+.step-title { font-size: 13.5px; font-weight: 600; color: #111; margin-bottom: 3px; }
+.step-sub { font-size: 12.5px; color: #555; line-height: 1.6; }
+.roles { display: flex; flex-wrap: wrap; gap: 6px; margin-top: .5rem; }
+.role { font-size: 12px; padding: 5px 12px; border-radius: 20px; border: 1px solid #e0e0e0; color: #444; background: #fff; }
+.res-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: .5rem; }
+.res-item { display: flex; align-items: flex-start; gap: 12px; padding: 11px 13px; border: 1px solid #eee; border-radius: 10px; background: #fff; cursor: pointer; transition: background .12s, border-color .12s; text-decoration: none; color: inherit; }
+.res-item:hover { background: #fafafa; border-color: #ccc; }
+.res-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
+.res-info { flex: 1; min-width: 0; }
+.res-name { font-size: 13.5px; font-weight: 600; color: #111; margin-bottom: 2px; }
+.res-desc { font-size: 12px; color: #666; line-height: 1.5; }
+.res-badge { font-size: 10.5px; padding: 2px 7px; border-radius: 8px; font-weight: 700; white-space: nowrap; flex-shrink: 0; margin-top: 2px; }
+.badge-yt   { background: #FAECE7; color: #993C1D; }
+.badge-free { background: #EAF3DE; color: #3B6D11; }
+.badge-blog { background: #E6F1FB; color: #185FA5; }
+.skills-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-top: .5rem; }
+.skill-tag { background: #f5f5f5; border: 1px solid #e8e8e8; border-radius: 8px; padding: 5px 10px; font-size: 12px; color: #333; display: flex; align-items: center; gap: 5px; }
+.skill-tag i { font-size: 14px; color: #888; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="hero">
+  <h1>📚 Business & Management</h1>
+  <p>A fun, in-depth guide to every major field — what they do, how they think, and specific videos & articles to learn from.</p>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="sw('marketing')">📣 Marketing</button>
+  <button class="tab-btn" onclick="sw('finance')">💰 Finance</button>
+  <button class="tab-btn" onclick="sw('hr')">🤝 HR</button>
+  <button class="tab-btn" onclick="sw('operations')">⚙️ Operations</button>
+  <button class="tab-btn" onclick="sw('strategy')">♟️ Strategy</button>
+  <button class="tab-btn" onclick="sw('accounting')">🧾 Accounting</button>
+  <button class="tab-btn" onclick="sw('entrepreneurship')">🚀 Entrepreneurship</button>
+  <button class="tab-btn" onclick="sw('econ')">📈 Economics</button>
+</div>
+
+<!-- ═══════════════ MARKETING ═══════════════ -->
+<div class="field-card active" id="c-marketing">
+  <div class="field-header">
+    <div class="field-icon" style="background:#FAECE7">📣</div>
+    <div><div class="field-title">Marketing</div><div class="field-tagline">Making people want things — and making those things worth wanting</div></div>
+  </div>
+  <div class="section-label">What is it?</div>
+  <div class="what-box">Marketing is everything a business does to attract and keep customers. It's not just ads — it involves understanding psychology, researching markets, building brands, pricing products smartly, and measuring what works. Great marketers are part artist, part scientist.</div>
+  <div class="analogy-box">🧠 You bake amazing cookies. Marketing is figuring out <em>who</em> wants them, <em>what flavour</em> they'd pay for, posting a reel that makes people hungry, and pricing them so no one hesitates.</div>
+  <div class="funfact-box">⚡ Fun fact: Nike's "Just Do It" slogan was created in a 10-minute meeting in 1988. It's now worth billions in brand value — proof that three words, used right, can change a company forever.</div>
+  <div class="section-label">Core activities</div>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div><div class="step-title">Market research</div><div class="step-sub">Surveys, interviews, and data to understand what customers actually want before building anything. Zero guessing.</div></div></div>
+    <div class="step"><div class="step-num">2</div><div><div class="step-title">Segmentation & targeting</div><div class="step-sub">Dividing customers into groups and picking which one to focus on. You can't sell to everyone at once.</div></div></div>
+    <div class="step"><div class="step-num">3</div><div><div class="step-title">Branding & positioning</div><div class="step-sub">Creating a distinct identity — logo, tone, values — so customers feel something about your brand, not just your product.</div></div></div>
+    <div class="step"><div class="step-num">4</div><div><div class="step-title">Campaigns & content</div><div class="step-sub">Ads, social posts, videos, emails — the actual creative work that reaches people and moves them to act.</div></div></div>
+    <div class="step"><div class="step-num">5</div><div><div class="step-title">Analytics & optimisation</div><div class="step-sub">Tracking clicks, conversions, and ROI to know what works — then doubling down. Data kills guesswork.</div></div></div>
+  </div>
+  <div class="section-label">Key skills</div>
+  <div class="skills-strip">
+    <span class="skill-tag"><i class="ti ti-brain"></i> Consumer psychology</span>
+    <span class="skill-tag"><i class="ti ti-chart-bar"></i> Data analysis</span>
+    <span class="skill-tag"><i class="ti ti-pencil"></i> Copywriting</span>
+    <span class="skill-tag"><i class="ti ti-brand-instagram"></i> Social media</span>
+    <span class="skill-tag"><i class="ti ti-search"></i> SEO</span>
+  </div>
+  <div class="section-label">Careers</div>
+  <div class="roles">
+    <span class="role">Brand Manager</span><span class="role">Digital Marketer</span><span class="role">SEO Specialist</span>
+    <span class="role">Content Creator</span><span class="role">Growth Hacker</span><span class="role">CMO</span><span class="role">Market Research Analyst</span>
+  </div>
+  <div class="section-label">Watch these specific videos</div>
+  <div class="res-grid">
+    <a class="res-item" href="https://www.youtube.com/watch?v=sR-qL7QdVZQ" target="_blank">
+      <div class="res-icon" style="background:#FAECE7">▶️</div>
+      <div class="res-info"><div class="res-name">"Marketing in the Age of AI" — Google (18 min)</div><div class="res-desc">How modern marketing actually works today — data, AI, and creativity. A great birds-eye view of the whole field.</div></div>
+      <span class="res-badge badge-yt">YouTube</span>
+    </a>
+    <a class="res-item" href="https://www.youtube.com/watch?v=dSg408s5-nE" target="_blank">
+      <div class="res-icon" style="background:#FAECE7">▶️</div>
+      <div class="res-info"><div class="res-name">"The Psychology of Selling" — Brian Tracy (26 min)</div><div class="res-desc">Explains why people actually buy things — emotion, trust, and urgency. The best intro to consumer psychology on YouTube.</div></div>
+      <span class="res-badge badge-yt">YouTube</span>
+    </a>
+    <a class="res-item" href="https://www.youtube.com/watch?v=BKorP55Aqvg" target="_blank">
+      <div class="res-icon" style="background:#FAECE7">▶️</div>
+      <div class="res-info"><div class="res-name">"How Apple Is Organized for Innovation" — HBR (7 min)</div><div class="res-desc">Apple's entire marketing identity — how they build desire before a product even exists. A masterclass in brand strategy.</div></div>
+      <span class="res-badge badge-yt">YouTube</span>
+    </a>
+  </div>
+  <div class="section-label">Read these specific articles</div>
+  <div class="res-grid">
+    <a class="res-item" href="https://marketingexamples.com/brand/storytelling" target="_blank">
+      <div class="res-icon" style="background:#E6F1FB">📰</div>
+      <div class="res-info"><div class="res-name">"Storytelling in Marketing" — MarketingExamples.com</div><div class="res-desc">Shows exactly how brands like Oatly and Innocent Drinks use story to build fandoms, not just customers. Beautiful, short read.</div></div>
+      <span class="res-badge badge-blog">Article</span>
+    </a>
+    <a class="res-item" href="https://seths.blog/2009/12/define-marketing/" target="_blank">
+      <div class="res-icon" style="background:#E6F1FB">📰</div>
+      <div class="res-info"><div class="res-name">"Define: Marketing" — Seth Godin's Blog</div><div class="res-desc">200-word post that redefined what marketing actually means. Reads in 90 seconds, stays with you for years.</div></div>
+      <span class="res-badge badge-blog">Article</span>
+    </a>
+    <a class="res-item" href="https://hbr.org/2007/01/understanding-customer-experience" target="_blank">
+      <div class="res-icon" style="background:#E6F1FB">📰</div>
+      <div class="res-info"><div class="res-name">"Understanding Customer Experience" — Harvard Business Review</div><div class="res-desc">Explains why the full customer journey — not just the ad — is what marketing should really be about. A classic HBR piece.</div></div>
+      <span class="res-badge badge-blog">Article</span>
+    </a>
+  </div>
+</div>
+
+<!-- ═══════════════ FINANCE ═══════════════ -->
+<div class="field-card" id="c-finance">
+  <div class="field-header">
+    <div class="field-icon" style="background:#EAF3DE">💰</div>
+    <div><div class="field-title">Finance</div><div class="field-tagline">The art and science of managing money to create more money</div></div>
+  </div>
+  <div class="section-label">What is it?</div>
+  <div class="what-box">Finance is about getting money, deploying it wisely, and managing the risks of things going wrong. Businesses need money to operate — finance professionals decide where to source it, where to invest it, and how to protect it. Every major business decision has a finance dimension.</div>
+  <div class="analogy-box">🧠 You have ₹10,000. Do you keep it as cash, put it in a bank (safe, low return), invest in stocks (risky, high return), or lend it to a friend's business? Finance is the discipline of making that choice consistently well.</div>
+  <div class="funfact-box">⚡ Fun fact: Warren Buffett made 99% of his wealth after age 52 — purely through compounding. He calls compound interest the "eighth wonder of the world."</div>
+  <div class="section-label">Core activities</div>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div><div class="step-title">Budgeting & forecasting</div><div class="step-sub">Planning how much the business will earn and spend — and modelling different scenarios for the future.</div></div></div>
+    <div class="step"><div class="step-num">2</div><div><div class="step-title">Investment analysis</div><div class="step-sub">Deciding if a new factory, product, or acquisition will generate more than it costs. Involves DCF, IRR, and payback periods.</div></div></div>
+    <div class="step"><div class="step-num">3</div><div><div class="step-title">Capital raising</div><div class="step-sub">Deciding whether to borrow (debt) or sell ownership (equity) — each has different costs, risks, and implications.</div></div></div>
+    <div class="step"><div class="step-num">4</div><div><div class="step-title">Cash flow management</div><div class="step-sub">Making sure cash always flows in fast enough to pay bills. Profitable companies still fail if they run out of cash.</div></div></div>
+    <div class="step"><div class="step-num">5</div><div><div class="step-title">Risk management</div><div class="step-sub">Identifying what could go wrong — currency shifts, interest rate changes, defaults — and hedging against them.</div></div></div>
+  </div>
+  <div class="section-label">Key skills</div>
+  <div class="skills-strip">
+    <span class="skill-tag"><i class="ti ti-math"></i> Financial modelling</span>
+    <span class="skill-tag"><i class="ti ti-table"></i> Excel</span>
+    <span class="skill-tag"><i class="ti ti-chart-line"></i> Valuation</span>
+    <span class="skill-tag"><i class="ti ti-scale"></i> Risk analysis</span>
+    <span class="skill-tag"><i class="ti ti-report"></i> Financial statements</span>
+  </div>
+  <div class="section-label">Careers</div>
+  <div class="roles">
+    <span class="role">Financial Analyst</span><span class="role">Investment Banker</span><span class="role">CFO</span>
+    <span class="role">Portfolio Manager</span><span class="role">Risk Manager</span><span class="role">Equity Research</span><span class="role">Venture Capitalist</span>
+  </div>
+  <div class="section-label">Watch these specific videos</div>
+  <div class="res-grid">
+    <a class="res-item" href="https://www.youtube.com/watch?v=PHe0bXAIuk0" target="_blank">
+      <div class="res-icon" style="background:#EAF3DE">▶️</div>
+      <div class="res-info"><div class="res-name">"How the Economic Machine Works" — Ray Dalio (30 min)</div><div class="res-desc">Animated masterclass on how credit, debt cycles, and economic booms & busts work. One of the most-watched finance videos ever made.</div></div>
+      <span class="res-badge badge-yt">YouTube</span>
+    </a>
+    <a class="res-item" href="https://www.youtube.com/watch?v=WEDIj9JBTC8" target="_blank">
+      <div class="res-icon" style="background:#EAF3DE">▶️</div>
+      <div class="res-info"><div class="res-name">"What is Compound Interest?" — Zerodha Varsity (12 min)</div><div class="res-desc">India's best investing platform explains compound interest with real rupee examples. The single most important finance concept to understand first.</div></div>
+      <span class="res-badge badge-yt">YouTube</span>
+    </a>
+    <a class="res-item" href="https://www.youtube.com/watch?v=7cjIWMUgPtY" target="_blank">
+      <div class="res-icon" style="background:#EAF3DE">▶️</div>
+      <div class="res-info"><div class="res-name">"Reading a Financial Statement" — Accounting Stuff (15 min)</div><div class="res-desc">Walks through a real company's income statement, balance sheet, and cash flow statement step by step. Brilliant for beginners.</div></div>
+      <span class="res-badge badge-yt">YouTube</span>
+    </a>
+  </div>
+  <div class="section-label">Read these specific articles</div>
+  <div class="res-grid">
+    <a class="res-item" href="https://zerodha.com/varsity/chapter/the-need-to-invest/" target="_blank">
+      <div class="res-icon" style="background:#EAF3DE">📗</div>
+      <div class="res-info"><div class="res-name">"The Need to Invest" — Zerodha Varsity, Chapter 1</div><div class="res-desc">Why keeping money as cash is actually losing money (inflation). The best starting point for any Indian student new to finance.</div></div>
+      <span class="res-badge badge-free">Free</span>
+    </a>
+    <a class="res-item" href="https://www.investopedia.com/articles/basics/06/invest1000.asp" target="_blank">
+      <div class="res-icon" style="background:#E6F1FB">📰</div>
+      <div class="res-info"><div class="res-name">"How to Invest ₹1,000" — Investopedia</div><div class="res-desc">A practical breakdown of exactly what a beginner should do with a small amount of money. Real options, real trade-offs.</div></div>
+      <span class="res-badge badge-blog">Article</span>
+    </a>
+    <a class="res-item" href="https://monevator.com/the-power-of-compounding/" target="_blank">
+      <div class="res-icon" style="background:#E6F1FB">📰</div>
+      <div class="res-info"><div class="res-name">"The Power of Compounding" — Monevator</div><div class="res-desc">The clearest, most honest article about why starting to invest young is so powerful. Uses real numbers and charts.</div></div>
+      <span class="res-badge badge-blog">Article</span>
+    </a>
+  </div>
+</div>
+
+<!-- ═══════════════ HR ═══════════════ -->
+<div class="field-card" id="c-hr">
+  <div class="field-header">
+    <div class="field-icon" style="background:#E1F5EE">🤝</div>
+    <div><div class="field-title">Human Resources (HR)</div><div class="field-tagline">Building the team that builds the company</div></div>
+  </div>
+  <div class="section-label">What is it?</div>
+  <div class="what-box">HR manages the most valuable and complicated asset in any business: people. It covers finding talent, developing skills, keeping employees motivated, paying them fairly, protecting their wellbeing, resolving conflicts, and making sure the company follows labour laws. A great HR team creates a culture where people do their best work.</div>
+  <div class="analogy-box">🧠 Think of HR as your school's admin office, counsellor, and sports coach combined. They admit students (hiring), ensure teachers are trained (L&D), handle disputes (relations), and shape the culture that makes school worth attending.</div>
+  <div class="funfact-box">⚡ Fun fact: Google's two-year internal study on team performance found that the #1 factor wasn't technical skill — it was "psychological safety": people feeling safe to speak up without being judged. That insight came entirely from HR research.</div>
+  <div class="section-label">Core activities</div>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div><div class="step-title">Recruitment & selection</div><div class="step-sub">Writing job descriptions, screening CVs, running interviews, and picking people who'll actually thrive — not just tick boxes.</div></div></div>
+    <div class="step"><div class="step-num">2</div><div><div class="step-title">Onboarding</div><div class="step-sub">The first 90 days define whether someone stays. HR designs this journey from nervous newcomer to confident contributor.</div></div></div>
+    <div class="step"><div class="step-num">3</div><div><div class="step-title">Learning & development</div><div class="step-sub">Training programmes, mentorships, leadership tracks — ensuring employees grow alongside the company's changing needs.</div></div></div>
+    <div class="step"><div class="step-num">4</div><div><div class="step-title">Performance management</div><div class="step-sub">Setting goals, conducting reviews, giving honest feedback, and making pay and promotion decisions fairly and transparently.</div></div></div>
+    <div class="step"><div class="step-num">5</div><div><div class="step-title">Culture & employee experience</div><div class="step-sub">Designing how it <em>feels</em> to work somewhere — the values, rituals, and policies that make people stay or quietly quit.</div></div></div>
+  </div>
+  <div class="section-label">Key skills</div>
+  <div class="skills-strip">
+    <span class="skill-tag"><i class="ti ti-message-circle"></i> Communication</span>
+    <span class="skill-tag"><i class="ti ti-heart"></i> Empathy</span>
+    <span class="skill-tag"><i class="ti ti-gavel"></i> Labour law</span>
+    <span class="skill-tag"><i class="ti ti-chart-dots"></i> People analytics</span>
+    <span class="skill-tag"><i class="ti ti-users"></i> Conflict resolution</span>
+  </div>
+  <div class="section-label">Careers</div>
+  <div class="roles">
+    <span class="role">HR Manager</span><span class="role">Recruiter / TA</span><span class="role">L&D Specialist</span>
+    <span class="role">Compensation Analyst</span><span class="role">HR Business Partner</span><span class="role">CHRO</span><span class="role">Culture Lead</span>
+  </div>
+  <div class="section-label">Watch these specific videos</div>
+  <div class="res-grid">
+    <a class="res-item" href="https://www.youtube.com/watch?v=v2PaZ8Nl2sg" target="_blank">
+      <div class="res-icon" style="background:#E1F5EE">▶️</div>
+      <div class="res-info"><div class="res-name">"What Great Managers Do Differently" — Gallup (18 min)</div><div class="res-desc">Based on research across millions of employees worldwide — explains what separates managers who build great teams from those who destroy them.</div></div>
+      <span class="res-badge badge-yt">YouTube</span>
+    </a>
+    <a class="res-item" href="https://www.youtube.com/watch?v=RyTQ5-SQYTo" target="_blank">
+      <div class="res-icon" style="background:#E1F5EE">▶️</div>
+      <div class="res-info"><div class="res-name">"Building a Psychologically Safe Workplace" — Amy Edmondson, TEDx (11 min)</div><div class="res-desc">The Harvard professor who coined "psychological safety" explains what it is, why it matters, and how to build it. The most important HR concept of the last decade.</div></div>
+      <span class="res-badge badge-yt">YouTube</span>
+    </a>
+    <a class="res-item" href="https://www.youtube.com/watch?v=u6XAPnuFjJc" target="_blank">
+      <div class="res-icon" style="background:#E1F5EE">▶️</div>
+      <div class="res-info"><div class="res-name">"Drive: The Surprising Truth About What Motivates Us" — RSA Animate (11 min)</div><div class="res-desc">Animated summary of Daniel Pink's research. Shows that money is NOT the best motivator — and what actually gets people to perform.</div></div>
+      <span class="res-badge badge-yt">YouTube</span>
+    </a>
+  </div>
+  <div class="section-label">Read these specific articles</div>
+  <div class="res-grid">
+    <a class="res-item" href="https://hbr.org/2018/01/the-real-value-of-middle-managers" target="_blank">
+      <div class="res-icon" style="background:#E6F1FB">📰</div>
+      <div class="res-info"><div class="res-name">"The Real Value of Middle Managers" — HBR</div><div class="res-desc">Busts the myth that middle managers are useless. Shows the data on how much good management actually impacts team output.</div></div>
+      <span class="res-badge badge-blog">Article</span>
+    </a>
+    <a class="res-item" href="https://www.aihr.com/blog/what-is-hr/" target="_blank">
+      <div class="res-icon" style="background:#E6F1FB">📰</div>
+      <div class="res-info"><div class="res-name">"What is HR? A Complete Overview" — AIHR</div><div class="res-desc">The most comprehensive, readable beginner guide to everything HR does — roles, functions, and how it's changing in 2024.</div></div>
+      <span class="res-badge badge-blog">Article</span>
+    </a>
+  </div>
+</div>
+
+<!-- ═══════════════ OPERATIONS ═══════════════ -->
+<div class="field-card" id="c-operations">
+  <div class="field-header">
+    <div class="field-icon" style="background:#FAEEDA">⚙️</div>
+    <div><div class="field-title">Operations Management</div><div class="field-tagline">The engine room — making everything actually work</div></div>
+  </div>
+  <div class="section-label">What is it?</div>
+  <div class="what-box">Operations turns inputs (people, materials, money) into outputs (products, services) as efficiently as possible. Operations managers design processes, manage supply chains, control quality, and remove bottlenecks. They're obsessed with one question: how do we do this better, faster, and cheaper — without cutting corners?</div>
+  <div class="analogy-box">🧠 If a business were a restaurant, marketing fills the seats — but operations is everything in the kitchen: the recipe (process design), ingredients arriving on time (supply chain), food tasting consistent every night (quality control), and plates going out fast (efficiency).</div>
+  <div class="funfact-box">⚡ Fun fact: Toyota's "Lean" system — developed in the 1950s — changed manufacturing worldwide. The core insight: eliminate every step that doesn't add value for the customer. It's now the backbone of how Amazon, hospitals, and software teams work.</div>
+  <div class="section-label">Core activities</div>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div><div class="step-title">Supply chain management</div><div class="step-sub">Coordinating suppliers, warehouses, and delivery so the right materials arrive at the right place at the right time — always.</div></div></div>
+    <div class="step"><div class="step-num">2</div><div><div class="step-title">Process design & improvement</div><div class="step-sub">Mapping every step of how work gets done, then cutting waste using frameworks like Lean or Six Sigma.</div></div></div>
+    <div class="step"><div class="step-num">3</div><div><div class="step-title">Capacity planning</div><div class="step-sub">Figuring out exactly how much staff, equipment, and space is needed to meet demand without being wasteful or overwhelmed.</div></div></div>
+    <div class="step"><div class="step-num">4</div><div><div class="step-title">Quality control</div><div class="step-sub">Setting standards, inspecting outputs, and investigating defects so customers always receive exactly what was promised.</div></div></div>
+    <div class="step"><div class="step-num">5</div><div><div class="step-title">Project & delivery management</div><div class="step-sub">Coordinating cross-functional teams, managing timelines, and ensuring work lands on time and within budget.</div></div></div>
+  </div>
+  <div class="section-label">Key skills</div>
+  <div class="skills-strip">
+    <span class="skill-tag"><i class="ti ti-timeline"></i> Process mapping</span>
+    <span class="skill-tag"><i class="ti ti-chart-bar"></i> Data analysis</span>
+    <span class="skill-tag"><i class="ti ti-layout-kanban"></i> Project management</span>
+    <span class="skill-tag"><i class="ti ti-truck"></i> Logistics</span>
+    <span class="skill-tag"><i class="ti ti-checklist"></i> Problem solving</span>
+  </div>
+  <div class="section-label">Careers</div>
+  <div class="roles">
+    <span class="role">Operations Manager</span><span class="role">Supply Chain Analyst</span><span class="role">Logistics Coordinator</span>
+    <span class="role">Project Manager</span><span class="role">Quality Manager</span><span class="role">COO</span><span class="role">Procurement Manager</span>
+  </div>
+  <div class="section-label">Watch these specific videos</div>
+  <div class="res-grid">
+    <a class="res-item" href="https://www.youtube.com/watch?v=wrsfd8-RQCM" target="_blank">
+      <div class="res-icon" style="background:#FAEEDA">▶️</div>
+      <div class="res-info"><div class="res-name">"How Amazon Delivers on the Same Day" — Wendover Productions (13 min)</div><div class="res-desc">A stunning breakdown of how Amazon's fulfilment network actually works — warehouses, routing algorithms, and last-mile delivery. Makes operations feel like a superpower.</div></div>
+      <span class="res-badge badge-yt">YouTube</span>
+    </a>
+    <a class="res-item" href="https://www.youtube.com/watch?v=HU2GFiFlMcI" target="_blank">
+      <div class="res-icon" style="background:#FAEEDA">▶️</div>
+      <div class="res-info"><div class="res-name">"Lean Manufacturing — Toyota Production System" — Lean Enterprises (16 min)</div><div class="res-desc">Walks through the exact system Toyota created to eliminate waste. The origin of every modern operations framework used today.</div></div>
+      <span class="res-badge badge-yt">YouTube</span>
+    </a>
+    <a class="res-item" href="https://www.youtube.com/watch?v=0ZGbELcrnus" target="_blank">
+      <div class="res-icon" style="background:#FAEEDA">▶️</div>
+      <div class="res-info"><div class="res-name">"Supply Chain Basics" — MIT OpenCourseWare (22 min)</div><div class="res-desc">MIT professor explains supply chains using real examples from Dell, Walmart, and Zara. Surprisingly accessible and very well structured.</div></div>
+      <span class="res-badge badge-yt">YouTube</span>
+    </a>
+  </div>
+  <div class="section-label">Read these specific articles</div>
+  <div class="res-grid">
+    <a class="res-item" href="https://hbr.org/2004/10/learning-to-lead-at-toyota" target="_blank">
+      <div class="res-icon" style="background:#E6F1FB">📰</div>
+      <div class="res-info"><div class="res-name">"Learning to Lead at Toyota" — Harvard Business Review</div><div class="res-desc">A first-person account of being trained in Toyota's operations philosophy. Makes Lean thinking click in a way no textbook can.</div></div>
+      <span class="res-badge badge-blog">Article</span>
+    </a>
+    <a class="res-item" href="https://asq.org/quality-resources/lean" target="_blank">
+      <div class="res-icon" style="background:#EAF3DE">📗</div>
+      <div class="res-info"><div class="res-name">"What is Lean?" — ASQ (American Society for Quality)</div><div class="res-desc">The definitive beginner's guide to Lean thinking — principles, tools, and real-world applications. Free and comprehensive.</div></div>
+      <span class="res-badge badge-free">Free</span>
+    </a>
+  </div>
+</div>
+
+<!-- ═══════════════ STRATEGY ═══════════════ -->
+<div class="field-card" id="c-strategy">
+  <div class="field-header">
+    <div class="field-icon" style="background:#EEEDFE">♟️</div>
+    <div><div class="field-title">Business Strategy</div><div class="field-tagline">Deciding where to compete — and how to win</div></div>
+  </div>
+  <div class="section-label">What is it?</div>
+  <div class="what-box">Strategy is about making the most important choices a business faces: which markets to enter, how to beat competitors, where to invest resources, and what to stop doing. Strategists think in years, not days. They use frameworks to analyse the outside world, identify competitive forces, and build plans that are hard for rivals to copy.</div>
+  <div class="analogy-box">🧠 Chess. Every piece is a business resource. Strategy isn't just your next move — it's planning 10 moves ahead, reading what your opponent will do, and positioning your pieces so you control the game regardless of what they do.</div>
+  <div class="funfact-box">⚡ Fun fact: When Jio launched in 2016 giving away free data and calls, it wasn't generosity — it was a calculated strategy to capture the entire Indian market before competitors could react. Within 2 years, several telecom companies had collapsed or merged.</div>
+  <div class="section-label">Core activities</div>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div><div class="step-title">Environmental scanning (PESTLE)</div><div class="step-sub">Studying Political, Economic, Social, Technological, Legal, and Environmental trends that could reshape your industry.</div></div></div>
+    <div class="step"><div class="step-num">2</div><div><div class="step-title">Competitive analysis (Porter's Five Forces)</div><div class="step-sub">Understanding rivals, new entrants, suppliers, buyers, and substitutes — the five forces that determine industry profitability.</div></div></div>
+    <div class="step"><div class="step-num">3</div><div><div class="step-title">SWOT analysis</div><div class="step-sub">Mapping internal Strengths and Weaknesses against external Opportunities and Threats to find your strategic priorities.</div></div></div>
+    <div class="step"><div class="step-num">4</div><div><div class="step-title">Strategic choice</div><div class="step-sub">Be cheapest (cost leadership), be best (differentiation), or dominate a niche (focus). You can't do all three well simultaneously.</div></div></div>
+    <div class="step"><div class="step-num">5</div><div><div class="step-title">Execution & OKRs</div><div class="step-sub">Translating strategy into measurable goals for every team, then tracking whether the plan is actually working in the real world.</div></div></div>
+  </div>
+  <div class="section-label">Key skills</div>
+  <div class="skills-strip">
+    <span class="skill-tag"><i class="ti ti-bulb"></i> Analytical thinking</span>
+    <span class="skill-tag"><i class="ti ti-presentation"></i> Storytelling</span>
+    <span class="skill-tag"><i class="ti ti-world"></i> Industry knowledge</span>
+    <span class="skill-tag"><i class="ti ti-arrows-left-right"></i> Systems thinking</span>
+    <span class="skill-tag"><i class="ti ti-chess"></i> Decision-making</span>
+  </div>
+  <div class="section-label">Careers</div>
+  <div class="roles">
+    <span class="role">Strategy Consultant</span><span class="role">Business Analyst</span><span class="role">Management Consultant</span>
+    <span class="role">Corporate Strategist</span><span class="role">CEO</span><span class="role">Chief Strategy Officer</span>
+  </div>
+  <div class="section-label">Watch these specific videos</div>
+  <div class="res-grid">
+    <a class="res-item" href="https://www.youtube.com/watch?v=cY2sYzDUMZI" target="_blank">
+      <div class="res-icon" style="background:#EEEDFE">▶️</div>
+      <div class="res-info"><div class="res-name">"Jio's Brilliant Strategy — How Reliance Disrupted Telecom" — Think School (22 min)</div><div class="res-desc">A masterclass in real-world strategy using India's biggest business story. Shows exactly how Porter's Five Forces and disruption theory play out in practice.</div></div>
+      <span class="res-badge badge-yt">YouTube</span>
+    </a>
+    <a class="res-item" href="https://www.youtube.com/watch?v=mYF2_FBCvXw" target="_blank">
+      <div class="res-icon" style="background:#EEEDFE">▶️</div>
+      <div class="res-info"><div class="res-name">"Porter's Five Forces Explained" — Harvard Business Review (7 min)</div><div class="res-desc">Michael Porter himself — the man who invented the framework — explains it clearly in under 10 minutes. Watch this before any strategy course.</div></div>
+      <span class="res-badge badge-yt">YouTube</span>
+    </a>
+    <a class="res-item" href="https://www.youtube.com/watch?v=IUZEtVbJT5c" target="_blank">
+      <div class="res-icon" style="background:#EEEDFE">▶️</div>
+      <div class="res-info"><div class="res-name">"How Netflix Outplayed Blockbuster" — Strategy Story (18 min)</div><div class="res-desc">Uses the Netflix vs Blockbuster story to explain Blue Ocean Strategy, disruption, and why incumbents always struggle to respond. Gripping.</div></div>
+      <span class="res-badge badge-yt">YouTube</span>
+    </a>
+  </div>
+  <div class="section-label">Read these specific articles</div>
+  <div class="res-grid">
+    <a class="res-item" href="https://hbr.org/1996/11/what-is-strategy" target="_blank">
+      <div class="res-icon" style="background:#E6F1FB">📰</div>
+      <div class="res-info"><div class="res-name">"What Is Strategy?" — Michael Porter, HBR (1996)</div><div class="res-desc">The most-cited strategy article ever written. Porter explains the difference between operational efficiency and true strategy. Dense but worth it.</div></div>
+      <span class="res-badge badge-blog">Classic Article</span>
+    </a>
+    <a class="res-item" href="https://stratechery.com/2013/clayton-christensen-got-wrong/" target="_blank">
+      <div class="res-icon" style="background:#E6F1FB">📰</div>
+      <div class="res-info"><div class="res-name">"What Clayton Christensen Got Wrong" — Stratechery</div><div class="res-desc">A sharp, well-argued piece on disruption theory — shows how strategy frameworks have limits. Great for building critical thinking about business.</div></div>
+      <span class="res-badge badge-blog">Article</span>
+    </a>
+  </div>
+</div>
+
+<!-- ═══════════════ ACCOUNTING ═══════════════ -->
+<div class="field-card" id="c-accounting">
+  <div class="field-header">
+    <div class="field-icon" style="background:#E6F1FB">🧾</div>
+    <div><div class="field-title">Accounting</div><div class="field-tagline">The financial language every business speaks</div></div>
+  </div>
+  <div class="section-label">What is it?</div>
+  <div class="what-box">Accounting records every financial event in a business and organises it into three powerful reports: the Income Statement (are we profitable?), the Balance Sheet (what do we own vs owe?), and the Cash Flow Statement (is money actually moving?). These reports are how investors, banks, and the government understand a business's health. Without accounting, no one can trust the numbers.</div>
+  <div class="analogy-box">🧠 Accounting is like your bank passbook — except it's for an entire business, and instead of just listing transactions, it tells you whether you're healthy, growing, or quietly going broke without realising it.</div>
+  <div class="funfact-box">⚡ Fun fact: Double-entry bookkeeping — the foundation of modern accounting — was invented in 15th-century Italy and documented by a monk named Luca Pacioli in 1494. The exact same system is used by every company on Earth today.</div>
+  <div class="section-label">Core activities</div>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div><div class="step-title">Bookkeeping</div><div class="step-sub">Recording every transaction correctly using the double-entry system: every debit has a matching credit. It's the foundation of everything.</div></div></div>
+    <div class="step"><div class="step-num">2</div><div><div class="step-title">Preparing financial statements</div><div class="step-sub">Turning thousands of raw entries into the three clean reports that tell the story of a business's financial performance.</div></div></div>
+    <div class="step"><div class="step-num">3</div><div><div class="step-title">Management accounting</div><div class="step-sub">Internal reports for decisions: which product line is most profitable? Which department is over budget? Where should we cut costs?</div></div></div>
+    <div class="step"><div class="step-num">4</div><div><div class="step-title">Auditing</div><div class="step-sub">Independent verification that financial statements are accurate and honest — required by law for publicly listed companies.</div></div></div>
+    <div class="step"><div class="step-num">5</div><div><div class="step-title">Taxation</div><div class="step-sub">Calculating GST, income tax, and corporate tax; filing returns on time; and legally reducing the tax burden where possible.</div></div></div>
+  </div>
+  <div class="section-label">Key skills</div>
+  <div class="skills-strip">
+    <span class="skill-tag"><i class="ti ti-math"></i> Numerical accuracy</span>
+    <span class="skill-tag"><i class="ti ti-table"></i> Excel</span>
+    <span class="skill-tag"><i class="ti ti-gavel"></i> Tax law</span>
+    <span class="skill-tag"><i class="ti ti-eye"></i> Attention to detail</span>
+    <span class="skill-tag"><i class="ti ti-report"></i> Financial analysis</span>
+  </div>
+  <div class="section-label">Careers</div>
+  <div class="roles">
+    <span class="role">Chartered Accountant (CA)</span><span class="role">Auditor</span><span class="role">Tax Consultant</span>
+    <span class="role">Financial Controller</span><span class="role">Bookkeeper</span><span class="role">Cost Accountant</span>
+    <span class="role">CFO</span><span class="role">Forensic Accountant</span>
+  </div>
+  <div class="section-label">Watch these specific videos</div>
+  <div class="res-grid">
+    <a class="res-item" href="https://www.youtube.com/watch?v=yYX4bvQSqbo" target="_blank">
+      <div class="res-icon" style="background:#E6F1FB">▶️</div>
+      <div class="res-info"><div class="res-name">"Debits and Credits — Accounting Basics" — Accounting Stuff (12 min)</div><div class="res-desc">The single best beginner video on accounting. Uses a genius visual system to make debits and credits finally make sense. Watch it twice.</div></div>
+      <span class="res-badge badge-yt">YouTube</span>
+    </a>
+    <a class="res-item" href="https://www.youtube.com/watch?v=ERIaBsHFJzo" target="_blank">
+      <div class="res-icon" style="background:#E6F1FB">▶️</div>
+      <div class="res-info"><div class="res-name">"How to Read an Income Statement" — Accounting Stuff (14 min)</div><div class="res-desc">Walks through a real income statement line by line. By the end you'll understand how companies calculate profit — and how they can hide losses.</div></div>
+      <span class="res-badge badge-yt">YouTube</span>
+    </a>
+    <a class="res-item" href="https://www.youtube.com/watch?v=OFbIXoFQgNU" target="_blank">
+      <div class="res-icon" style="background:#E6F1FB">▶️</div>
+      <div class="res-info"><div class="res-name">"The Enron Scandal Explained" — Patrick Boyle (24 min)</div><div class="res-desc">The story of history's biggest accounting fraud — told by a finance professional. You'll learn more about financial statements from this scandal than any textbook.</div></div>
+      <span class="res-badge badge-yt">YouTube</span>
+    </a>
+  </div>
+  <div class="section-label">Read these specific articles</div>
+  <div class="res-grid">
+    <a class="res-item" href="https://accountingcoach.com/blog/what-is-accounting" target="_blank">
+      <div class="res-icon" style="background:#EAF3DE">📗</div>
+      <div class="res-info"><div class="res-name">"What is Accounting?" — AccountingCoach.com</div><div class="res-desc">The clearest starting point on the internet. Explains the whole field from scratch with examples. Completely free — no login needed.</div></div>
+      <span class="res-badge badge-free">Free</span>
+    </a>
+    <a class="res-item" href="https://hbr.org/2009/01/are-you-accounting-for-risk" target="_blank">
+      <div class="res-icon" style="background:#E6F1FB">📰</div>
+      <div class="res-info"><div class="res-name">"Are You Accounting for Risk?" — Harvard Business Review</div><div class="res-desc">Goes beyond bookkeeping to show how financial reports can mask real risks. Bridges accounting and business decision-making beautifully.</div></div>
+      <span class="res-badge badge-blog">Article</span>
+    </a>
+  </div>
+</div>
+
+<!-- ═══════════════ ENTREPRENEURSHIP ═══════════════ -->
+<div class="field-card" id="c-entrepreneurship">
+  <div class="field-header">
+    <div class="field-icon" style="background:#FBEAF0">🚀</div>
+    <div><div class="field-title">Entrepreneurship</div><div class="field-tagline">Building something from nothing — and making it last</div></div>
+  </div>
+  <div class="section-label">What is it?</div>
+  <div class="what-box">Entrepreneurship is creating new value by finding a problem, designing a solution, and building an organisation that delivers it. It involves huge uncertainty, constant iteration, and resilience when things fail (and they will). The best entrepreneurs aren't just dreamers — they are relentless problem-solvers who learn faster than everyone else.</div>
+  <div class="analogy-box">🧠 Entrepreneurship is like building a plane while flying it. You have a direction (vision), some parts (resources), and a rough idea of how planes work — but you're figuring it out in real time, fixing problems mid-air, and landing safely requires everything you've got.</div>
+  <div class="funfact-box">⚡ Fun fact: Airbnb was rejected by 7 investors who said "nobody wants to sleep in a stranger's home." Today it's worth over $70 billion. Most billion-dollar ideas sound ridiculous at first — because they challenge what people assume is normal.</div>
+  <div class="section-label">The startup journey</div>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div><div class="step-title">Problem identification</div><div class="step-sub">Finding a real, painful, unsolved problem that enough people have — and that you're obsessed enough to fix. No real problem = no real business.</div></div></div>
+    <div class="step"><div class="step-num">2</div><div><div class="step-title">Customer validation</div><div class="step-sub">Talking to 50 potential customers before building anything. Will they actually pay? What do they hate most about current options?</div></div></div>
+    <div class="step"><div class="step-num">3</div><div><div class="step-title">MVP — Minimum Viable Product</div><div class="step-sub">The simplest version that proves the idea works. Not perfect — just enough to learn from real users paying real money.</div></div></div>
+    <div class="step"><div class="step-num">4</div><div><div class="step-title">Fundraising</div><div class="step-sub">Pitching to angels or VCs — selling the future, not the present. You're asking someone to bet on you before you've won.</div></div></div>
+    <div class="step"><div class="step-num">5</div><div><div class="step-title">Scaling</div><div class="step-sub">Hiring fast, expanding markets, and building systems so the business runs without you making every single decision.</div></div></div>
+  </div>
+  <div class="section-label">Key skills</div>
+  <div class="skills-strip">
+    <span class="skill-tag"><i class="ti ti-bulb"></i> Problem solving</span>
+    <span class="skill-tag"><i class="ti ti-refresh"></i> Resilience</span>
+    <span class="skill-tag"><i class="ti ti-presentation"></i> Pitching</span>
+    <span class="skill-tag"><i class="ti ti-users"></i> Team building</span>
+    <span class="skill-tag"><i class="ti ti-chart-line"></i> Growth thinking</span>
+  </div>
+  <div class="section-label">Careers</div>
+  <div class="roles">
+    <span class="role">Founder / Co-founder</span><span class="role">Product Manager</span><span class="role">Startup Consultant</span>
+    <span class="role">Venture Capitalist</span><span class="role">Social Entrepreneur</span><span class="role">Business Development</span>
+  </div>
+  <div class="section-label">Watch these specific videos</div>
+  <div class="res-grid">
+    <a class="res-item" href="https://www.youtube.com/watch?v=0lJKucu6HJc" target="_blank">
+      <div class="res-icon" style="background:#FBEAF0">▶️</div>
+      <div class="res-info"><div class="res-name">"How to Get Startup Ideas" — Paul Graham, YC (20 min)</div><div class="res-desc">Y Combinator's co-founder shares the counter-intuitive truth about where the best startup ideas come from. The most watched startup lecture ever.</div></div>
+      <span class="res-badge badge-yt">YouTube</span>
+    </a>
+    <a class="res-item" href="https://www.youtube.com/watch?v=1hTI4z2ijc4" target="_blank">
+      <div class="res-icon" style="background:#FBEAF0">▶️</div>
+      <div class="res-info"><div class="res-name">"Byju's Rise and Fall — Business Case Study" — Think School (28 min)</div><div class="res-desc">The complete story of India's biggest startup — meteoric rise, then collapse. Teaches fundraising, growth traps, and the dangers of scaling without unit economics.</div></div>
+      <span class="res-badge badge-yt">YouTube</span>
+    </a>
+    <a class="res-item" href="https://www.youtube.com/watch?v=ZoqgAy3h4OM" target="_blank">
+      <div class="res-icon" style="background:#FBEAF0">▶️</div>
+      <div class="res-info"><div class="res-name">"Airbnb's Original Pitch Deck Explained" — Slidebean (12 min)</div><div class="res-desc">Breaks down the exact slides Airbnb used to raise their first $600K. Shows how to tell a business story that makes investors believe in your idea.</div></div>
+      <span class="res-badge badge-yt">YouTube</span>
+    </a>
+  </div>
+  <div class="section-label">Read these specific articles</div>
+  <div class="res-grid">
+    <a class="res-item" href="https://paulgraham.com/startupideas.html" target="_blank">
+      <div class="res-icon" style="background:#E6F1FB">📰</div>
+      <div class="res-info"><div class="res-name">"How to Get Startup Ideas" — Paul Graham Essay</div><div class="res-desc">The definitive article on finding good business ideas. Written by the man who funded Airbnb, Stripe, and Dropbox. Required reading for anyone interested in startups.</div></div>
+      <span class="res-badge badge-free">Free</span>
+    </a>
+    <a class="res-item" href="https://www.ycombinator.com/library/4D-yc-s-essential-startup-advice" target="_blank">
+      <div class="res-icon" style="background:#EAF3DE">📗</div>
+      <div class="res-info"><div class="res-name">"YC's Essential Startup Advice" — Y Combinator</div><div class="res-desc">The distilled startup wisdom from 20 years of backing the world's best companies. Covers customers, hiring, fundraising, and staying sane. Free.</div></div>
+      <span class="res-badge badge-free">Free</span>
+    </a>
+  </div>
+</div>
+
+<!-- ═══════════════ ECONOMICS ═══════════════ -->
+<div class="field-card" id="c-econ">
+  <div class="field-header">
+    <div class="field-icon" style="background:#EAF3DE">📈</div>
+    <div><div class="field-title">Economics</div><div class="field-tagline">The rules that explain why the world works the way it does</div></div>
+  </div>
+  <div class="section-label">What is it?</div>
+  <div class="what-box">Economics studies how people, firms, and governments make decisions when resources are limited. It's split into microeconomics (individual choices, prices, markets) and macroeconomics (GDP, inflation, unemployment, monetary policy). Economics is the foundation of business — pricing, strategy, trade, and even human behaviour all follow economic logic.</div>
+  <div class="analogy-box">🧠 Why do concert tickets sell out in seconds then reappear at 5x the price? Why does printing money cause inflation? Why do onion prices spike every monsoon? Economics gives you the mental models to explain these — and predict what happens next.</div>
+  <div class="funfact-box">⚡ Fun fact: In 1994, economists studied New York cab drivers and found they worked <em>fewer</em> hours on busy days — because they hit their income target faster. This irrational behaviour launched the entire field of behavioural economics.</div>
+  <div class="section-label">Core topics</div>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div><div class="step-title">Supply & demand</div><div class="step-sub">The bedrock of all economics. Prices are set by the balance between how much people want something and how much is available. Simple, but explains almost everything.</div></div></div>
+    <div class="step"><div class="step-num">2</div><div><div class="step-title">Microeconomics</div><div class="step-sub">Individual and firm behaviour: elasticity, marginal utility, and market structures — monopoly, oligopoly, and perfect competition.</div></div></div>
+    <div class="step"><div class="step-num">3</div><div><div class="step-title">Macroeconomics</div><div class="step-sub">The big picture: GDP, inflation, unemployment, interest rates, fiscal policy, and how central banks steer entire economies.</div></div></div>
+    <div class="step"><div class="step-num">4</div><div><div class="step-title">Behavioural economics</div><div class="step-sub">How real humans actually decide — using biases, emotions, and shortcuts. Explains why people make "irrational" but predictable choices.</div></div></div>
+    <div class="step"><div class="step-num">5</div><div><div class="step-title">International trade</div><div class="step-sub">Why countries specialise and trade, what tariffs do, and how globalisation shapes the economy you live and work in.</div></div></div>
+  </div>
+  <div class="section-label">Key skills</div>
+  <div class="skills-strip">
+    <span class="skill-tag"><i class="ti ti-chart-line"></i> Quantitative analysis</span>
+    <span class="skill-tag"><i class="ti ti-brain"></i> Critical thinking</span>
+    <span class="skill-tag"><i class="ti ti-math"></i> Statistics</span>
+    <span class="skill-tag"><i class="ti ti-news"></i> Current affairs literacy</span>
+    <span class="skill-tag"><i class="ti ti-world"></i> Policy understanding</span>
+  </div>
+  <div class="section-label">Careers</div>
+  <div class="roles">
+    <span class="role">Economist</span><span class="role">Policy Analyst</span><span class="role">Research Analyst</span>
+    <span class="role">Central Banker</span><span class="role">Data Analyst</span><span class="role">Trade Advisor</span><span class="role">Development Economist</span>
+  </div>
+  <div class="section-label">Watch these specific videos</div>
+  <div class="res-grid">
+    <a class="res-item" href="https://www.youtube.com/watch?v=PHe0bXAIuk0" target="_blank">
+      <div class="res-icon" style="background:#EAF3DE">▶️</div>
+      <div class="res-info"><div class="res-name">"How the Economic Machine Works" — Ray Dalio (30 min)</div><div class="res-desc">A beautifully animated 30-minute film that explains credit cycles, debt crises, and how economies rise and fall. The single best economics video ever made for a beginner.</div></div>
+      <span class="res-badge badge-yt">YouTube</span>
+    </a>
+    <a class="res-item" href="https://www.youtube.com/watch?v=6ArSys5qHAU" target="_blank">
+      <div class="res-icon" style="background:#EAF3DE">▶️</div>
+      <div class="res-info"><div class="res-name">"Why India's Economy is So Complicated" — Economics Explained (17 min)</div><div class="res-desc">A clear breakdown of India's economic structure, growth story, inequality, and challenges. Makes macroeconomics feel personal and relevant.</div></div>
+      <span class="res-badge badge-yt">YouTube</span>
+    </a>
+    <a class="res-item" href="https://www.youtube.com/watch?v=d0nERTFo-Sk" target="_blank">
+      <div class="res-icon" style="background:#EAF3DE">▶️</div>
+      <div class="res-info"><div class="res-name">"Intro to Supply and Demand" — Marginal Revolution University (9 min)</div><div class="res-desc">The cleanest, most visual explanation of supply and demand curves. Built by actual economics professors. Start here before anything else in economics.</div></div>
+      <span class="res-badge badge-yt">YouTube</span>
+    </a>
+  </div>
+  <div class="section-label">Read these specific articles</div>
+  <div class="res-grid">
+    <a class="res-item" href="https://www.economicshelp.org/blog/2177/economics/supply-and-demand-examples/" target="_blank">
+      <div class="res-icon" style="background:#EAF3DE">📗</div>
+      <div class="res-info"><div class="res-name">"Supply and Demand — Real World Examples" — EconomicsHelp.org</div><div class="res-desc">Uses petrol prices, housing, and phones to make supply and demand feel real. The best student-friendly article on the most fundamental idea in economics.</div></div>
+      <span class="res-badge badge-free">Free</span>
+    </a>
+    <a class="res-item" href="https://www.bbc.com/future/article/20210401-the-hidden-ways-economics-shapes-your-life" target="_blank">
+      <div class="res-icon" style="background:#E6F1FB">📰</div>
+      <div class="res-info"><div class="res-name">"The Hidden Ways Economics Shapes Your Life" — BBC Future</div><div class="res-desc">A fun, readable article showing how economic thinking explains dating, traffic, food prices, and social behaviour. Great gateway into behavioural economics.</div></div>
+      <span class="res-badge badge-blog">Article</span>
+    </a>
+    <a class="res-item" href="https://hbr.org/2014/05/the-economics-of-well-being" target="_blank">
+      <div class="res-icon" style="background:#E6F1FB">📰</div>
+      <div class="res-info"><div class="res-name">"The Economics of Well-Being" — Harvard Business Review</div><div class="res-desc">Explores what GDP misses — and what economics says actually makes people happy. A thought-provoking bridge between economics and real life.</div></div>
+      <span class="res-badge badge-blog">Article</span>
+    </a>
+  </div>
+</div>
+
+</div>
+<script>
+function sw(id) {
+  document.querySelectorAll('.field-card').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('c-' + id).classList.add('active');
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    if (b.getAttribute('onclick').includes("'" + id + "'")) b.classList.add('active');
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
